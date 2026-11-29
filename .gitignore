@@ -1,0 +1,6 @@
+# Only the course page itself is published.
+# Planning (journal.md, specs/), assistant files, skills, chats and caches stay local.
+/*
+!/README.md
+!/assets/
+!/.gitignore
