@@ -276,7 +276,7 @@ Wie sicher fühlen Sie sich jetzt bei den drei Lernzielen? (Es gibt keine richti
 ## Über diese Seite
 
 > [!IMPORTANT] 🔧 Selbst ausprobieren
-> Diese Seite im LiveEditor öffnen und selbst verändern. *Link folgt.*
+> [Diese Seite im LiveEditor öffnen und selbst verändern](https://liascript.github.io/LiveEditor/?/show/file/https://raw.githubusercontent.com/LiaPlayground/DemoArbeitsagentur/main/README.md)
 
 <!-- data-type="none" -->
 | Zur Seite | |
