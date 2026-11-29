@@ -11,6 +11,8 @@ import: https://raw.githubusercontent.com/LiaTemplates/pixijs/0.5.2/README.md
 
 # Das Erstgespräch – ein Rollenspiel
 
+[![LiaScript](https://raw.githubusercontent.com/LiaScript/LiaScript/master/badges/course.svg)](https://liascript.github.io/course/?https://raw.githubusercontent.com/LiaPlayground/DemoArbeitsagentur/main/README.md)
+
 <div style="font-size: 1.4em; font-weight: 600; margin-top: -0.5rem; margin-bottom: 1.5rem;">Demonstrator: LiaScript in der Mitarbeiterschulung</div>
 
 ![Herr B. und Frau A. sitzen sich in einem hellen Beratungszimmer gegenüber; Herr B. begrüßt Frau A. in einer Sprechblase](assets/images/titelbild-szene.png)<!-- style="float: right; width: 48%; margin: 0 0 1rem 1.5rem;" -->
