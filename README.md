@@ -1,12 +1,65 @@
 <!--
 author:   Prof. Dr. Sebastian Zug, Dr. André Dietrich
 email:    sebastian.zug@informatik.tu-freiberg.de
-version:  1.0.0
+version:  1.0.1
 language: de
 narrator: Deutsch Female
 comment:  Übungsseite für Einsteigerinnen und Einsteiger im Jobcenter: das Erstgespräch bis zum Kooperationsplan, mit einem Rollenspiel.
 
 import: https://raw.githubusercontent.com/LiaTemplates/pixijs/0.5.2/README.md
+script: assets/images/erstgespraech/gespraech.js
+
+@style
+:root {
+  --global-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --global-font-headline: var(--global-font-family);
+}
+
+:root.lia-variant-light {
+  --color-background: 255, 255, 255;
+  --color-text: 31, 41, 51;
+  --color-border: 207, 213, 219;
+  --lia-grey-lighter: 244, 246, 248;
+  --lia-grey-light: 233, 237, 241;
+}
+
+:root.lia-variant-dark {
+  --color-background: 24, 28, 33;
+  --color-text: 242, 244, 246;
+  --color-border: 84, 94, 105;
+  --lia-grey-dark: 36, 42, 48;
+  --lia-anthracite: 47, 54, 62;
+}
+
+:root:is(.lia-theme-default, .lia-theme-custom) {
+  --color-highlight: 190, 18, 45;
+  --color-highlight-dark: 154, 16, 36;
+  --color-highlight-menu: 190, 18, 45;
+  --color-accent: rgb(190, 18, 45);
+}
+
+:root.lia-variant-dark:is(.lia-theme-default, .lia-theme-custom) {
+  --color-highlight-dark: 255, 155, 168;
+  --color-accent: rgb(255, 155, 168);
+}
+
+.lia-slide__content {
+  font-family: var(--global-font-family);
+}
+
+.lia-slide__content .h1 {
+  font-family: var(--global-font-headline);
+  font-weight: 720;
+  line-height: 1.2;
+  padding-inline-start: 0.65em;
+  border-inline-start: 0.16em solid var(--color-accent);
+}
+
+.lia-slide__content :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+@end
 -->
 
 # Das Erstgespräch – ein Rollenspiel
@@ -119,31 +172,30 @@ Am Ende des Gesprächs steht Frau A. auf und fragt: „Und was passiert jetzt ei
 ## Die Szene
 
 > [!NOTE] 📁 Der Fall – das Gespräch mit Frau A.
-> Spielen Sie das Erstgespräch mit Frau A. durch. Sie sind Herr B. An drei Stellen entscheiden Sie, wie es weitergeht.
+> Sie sind Herr B. An drei Stellen wählen Sie, was er sagt.
 >
-> **So bedienen Sie die Szene:**
->
-> - Klicken Sie auf **▶ Start**.
-> - **Klicken Sie auf die Sprechblase**, um weiterzulesen. An den Entscheidungsstellen erscheinen dann Ihre Antwortmöglichkeiten.
-> - Oben rechts in der Szene können Sie einen Schritt **zurückgehen**, **neu beginnen**, den **Ton** ein- und ausschalten und auf **Vollbild** stellen.
+> Mit **▶ Start** beginnt das Gespräch mit Ton. **Klicken Sie auf die Sprechblase**, um weiterzugehen. Oben rechts können Sie das **Vorlesen** umschalten oder auf **Vollbild** stellen.
 
 ```text @Pixi.story
 story erstgespraech "Das Erstgespräch mit Frau A."
+stage 16:9 #252c32
 lang de-DE
-bg zimmer base:room alt="Ein Beratungszimmer im Jobcenter"
-char fk "Herr B." base:man voice="Deutsch Male" pitch=0.5
-char a "Frau A." base:woman voice="Deutsch Female" pitch=1.2
+option tts=on dim=off textspeed=0
+bg zimmer assets/images/erstgespraech/beratungszimmer.webp alt="Helles Beratungszimmer. Frau A. und Herr B. sitzen am Tisch."
+image tisch assets/images/erstgespraech/tisch-vorne.webp height=0.1626
+char fk "Herr B." herr-neutral.webp type=jobcenter-portrait talk=herr-sprechen.webp voice="Deutsch Male" pitch=0.93 rate=0.94 height=0.68 y=0.91
+char a "Frau A." frau-neutral.webp type=jobcenter-portrait talk=frau-sprechen.webp voice="Deutsch Female" pitch=1.05 rate=0.97 height=0.68 y=0.92
 var punkte = 0
 
 # start
 bg zimmer
-show fk at left
-show a at offright
-move a to right walk
-fk happy: Guten Tag, Frau A. Ich bin Herr B. Heute lernen wir uns kennen und planen gemeinsam die nächsten Schritte.
+show fk at 28%
+show a at 72%
+show tisch at center
+fk: Guten Tag, Frau A. Ich bin Herr B. Heute lernen wir uns kennen und planen gemeinsam die nächsten Schritte.
 a: Guten Tag. Ehrlich gesagt bin ich etwas nervös.
 : Frau A. ist gelernte Verkäuferin. Nach der Geburt ihrer Tochter war sie sechs Jahre zu Hause.
-a thinking: Ich weiß gar nicht, ob mich überhaupt noch jemand nimmt.
+a: Ich weiß gar nicht, ob mich überhaupt noch jemand nimmt.
 : Welche Frage stellen Sie jetzt?
 ? „Was haben Sie in den letzten Jahren gemacht, das Ihnen Freude gemacht hat?“ -> offen
 ? „Warum haben Sie denn so lange nicht gearbeitet?“ -> warum
@@ -151,19 +203,22 @@ a thinking: Ich weiß gar nicht, ob mich überhaupt noch jemand nimmt.
 
 # offen
 set punkte += 1
-a happy: Ich habe die Kasse im Förderverein des Kindergartens geführt. Und beim Stadtteilfest den Verkaufsstand organisiert.
+fk: Was haben Sie in den letzten Jahren gemacht, das Ihnen Freude gemacht hat?
+a: Ich habe die Kasse im Förderverein des Kindergartens geführt. Und beim Stadtteilfest den Verkaufsstand organisiert.
 fk: Das sind genau die Erfahrungen, die wir festhalten sollten.
 : Gut gewählt: Die offene Frage nach dem, was gelungen ist, macht Stärken sichtbar.
 -> teil2
 
 # warum
-a sad: Weil ich mich um meine Tochter gekümmert habe. Das war ja wohl nicht verboten.
+fk: Warum haben Sie denn so lange nicht gearbeitet?
+a: Weil ich mich um meine Tochter gekümmert habe. Das war ja wohl nicht verboten.
 : Die Frage klingt nach Vorwurf. Frau A. rechtfertigt sich, statt von ihren Stärken zu erzählen.
 fk: So war das nicht gemeint. Erzählen Sie mir doch, was Sie in der Zeit gemacht haben.
 a: Na ja, die Kasse im Förderverein des Kindergartens habe ich geführt.
 -> teil2
 
 # bewerbung
+fk: Haben Sie schon Bewerbungen geschrieben?
 a: Drei. Aber keine Antwort.
 : Eine geschlossene Frage zu früh: Sie kennen jetzt eine Zahl, aber noch keine Stärke von Frau A.
 fk: Was lag Ihnen bei der Arbeit damals besonders?
@@ -178,18 +233,20 @@ a: Wegen meiner Tochter kann ich aber nur vormittags arbeiten.
 
 # notieren
 set punkte += 1
-a happy: Bis 13 Uhr ist sie in der Schule. Das klappt.
+fk: Ich notiere: vormittags. Wie ist die Betreuung Ihrer Tochter geregelt?
+a: Bis 13 Uhr ist sie in der Schule. Das klappt.
 : Gut: Sie nehmen die Bedingung auf und fragen nach, statt sie zu bewerten.
 -> plan
 
 # bewerten
-a angry: Dann brauche ich ja gar nicht erst zu suchen.
+fk: Nur vormittags wird schwer. Ganztags wäre besser.
+a: Dann brauche ich ja gar nicht erst zu suchen.
 : Die Bewertung entmutigt. Halten Sie die Einschränkung zuerst fest und fragen Sie nach der Betreuung. Welcher Umfang zumutbar ist, klären Sie dann gemeinsam – nicht mit einem schnellen Urteil.
 -> plan
 
 # plan
 fk: Mein Vorschlag für den Plan: Sie bewerben sich auf fünf Teilzeitstellen im Einzelhandel. Und Sie nehmen an einem Bewerbungstraining teil.
-a angry: Ein Training? Ich weiß doch, wie man eine Bewerbung schreibt. Da mache ich nicht mit.
+a: Ein Training? Ich weiß doch, wie man eine Bewerbung schreibt. Da mache ich nicht mit.
 : Frau A. lehnt einen Schritt ab. Wie reagieren Sie?
 ? „Was spricht für Sie dagegen? Was würde Ihnen stattdessen helfen?“ -> nachfragen
 ? „Wenn Sie nicht mitmachen, kann das Folgen für Sie haben.“ -> folgen
@@ -197,18 +254,21 @@ a angry: Ein Training? Ich weiß doch, wie man eine Bewerbung schreibt. Da mache
 
 # nachfragen
 set punkte += 1
-a thinking: Ein Kurs mit zwanzig Leuten bringt mir nichts. Aber wenn jemand meine Unterlagen durchsieht – das wäre gut.
-fk happy: Dann halten wir fest: Wir sehen Ihre Unterlagen nächste Woche gemeinsam durch.
-a happy: Einverstanden.
+fk: Was spricht für Sie dagegen? Was würde Ihnen stattdessen helfen?
+a: Ein Kurs mit zwanzig Leuten bringt mir nichts. Aber wenn jemand meine Unterlagen durchsieht – das wäre gut.
+fk: Dann halten wir fest: Wir sehen Ihre Unterlagen nächste Woche gemeinsam durch.
+a: Einverstanden.
 end einigung "Sie haben einen Schritt gefunden, den Frau A. mitträgt."
 
 # folgen
-a angry: Aha. So läuft das hier also.
+fk: Wenn Sie nicht mitmachen, kann das Folgen für Sie haben.
+a: Aha. So läuft das hier also.
 : Der Hinweis auf Folgen kommt zu früh. Fragen Sie zuerst nach den Gründen. Erst wenn keine Einigung gelingt, sieht das Gesetz eine verbindliche Festlegung vor (§ 15a SGB II).
 end druck "Frau A. geht verärgert. Der Plan steht nur auf dem Papier."
 
 # streichen
-a surprised: Ach so … dann sind wir schon fertig?
+fk: Gut, dann streichen wir das Training. Wir sind fertig.
+a: Ach so … dann sind wir schon fertig?
 : Ohne Nachfragen fehlt ein Schritt – und Sie wissen nicht, was Frau A. wirklich braucht.
 end ohne "Der Plan ist dünn geworden."
 ```
@@ -295,3 +355,5 @@ Wie sicher fühlen Sie sich jetzt bei den drei Lernzielen? (Es gibt keine richti
 3. [Bundesregierung: Neue Grundsicherung löst Bürgergeld ab](https://www.bundesregierung.de/breg-de/aktuelles/neue-grundsicherung-2399562) – die Rechtslage seit 1. Juli 2026
 
 Der Ablauf in fünf Phasen ist ein vereinfachtes Schema. Frau A. und Herr B. sind erfundene Figuren. Die Vorgaben Ihres Jobcenters gehen vor.
+
+Die fotorealistischen Bilder wurden für diese Lernseite mit KI erstellt. Die deutschen Tonspuren wurden mit Piper erzeugt und werden aus dem Kurs geladen.
