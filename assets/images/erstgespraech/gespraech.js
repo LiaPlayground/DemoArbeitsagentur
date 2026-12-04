@@ -107,7 +107,8 @@
       return {
         view,
         height: rest.height,
-        talk(open) { mouth.visible = open; },
+        // Lippenbewegung abgeschaltet (2026-12-04): der Mund bleibt beim Sprechen geschlossen.
+        talk() {},
         destroy() {
           view.destroy({ children: true });
           texture.destroy();

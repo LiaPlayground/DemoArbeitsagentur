@@ -68,7 +68,7 @@ script: assets/images/erstgespraech/gespraech.js
 
 <div style="font-size: 1.4em; font-weight: 600; margin-top: -0.5rem; margin-bottom: 1.5rem;">Demonstrator: LiaScript in der Mitarbeiterschulung</div>
 
-![Herr B. und Frau A. sitzen sich in einem hellen Beratungszimmer gegenüber; Herr B. begrüßt Frau A. in einer Sprechblase](assets/images/titelbild-szene.png)<!-- style="float: right; width: 48%; margin: 0 0 1rem 1.5rem;" -->
+![Herr B. und Frau A. sitzen nebeneinander in einem hellen Beratungszimmer; in einer Sprechblase begrüßt Herr B. Frau A.](assets/images/titelbild-szene.webp)<!-- style="float: right; width: 48%; margin: 0 0 1rem 1.5rem;" -->
 
 Sie führen bald Ihre ersten Erstgespräche im Jobcenter. Hier lernen Sie den Ablauf kennen und üben ihn mit Frau A., einer neuen Kundin.
 
@@ -343,7 +343,7 @@ Wie sicher fühlen Sie sich jetzt bei den drei Lernzielen? (Es gibt keine richti
 |---|---|
 | **Zweck** | Übungsseite für den Einstieg im Jobcenter; Demonstrator für LiaScript in der Mitarbeiterschulung |
 | **Autoren** | Prof. Dr. Sebastian Zug, Dr. André Dietrich, TU Bergakademie Freiberg |
-| **Stand** | 29.11.2026 |
+| **Stand** | 03.12.2026 |
 | **Lizenz** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) – nutzen und verändern mit Namensnennung |
 | **Darstellung** | für Laptop und Bildschirm gestaltet; für Mobiltelefone wäre ein angepasstes Design nötig |
 | **Erstellt mit** | [LiaScript](https://liascript.github.io), Baustein [PixiJS Stories](https://github.com/LiaTemplates/pixijs) |
