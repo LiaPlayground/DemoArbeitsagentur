@@ -9,61 +9,12 @@ comment:  Übungsseite für Einsteigerinnen und Einsteiger im Jobcenter: das Ers
 import: https://raw.githubusercontent.com/LiaTemplates/pixijs/0.5.2/README.md
 script: assets/images/erstgespraech/gespraech.js
 
-@style
-:root {
-  --global-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --global-font-headline: var(--global-font-family);
-}
-
-:root.lia-variant-light {
-  --color-background: 255, 255, 255;
-  --color-text: 31, 41, 51;
-  --color-border: 207, 213, 219;
-  --lia-grey-lighter: 244, 246, 248;
-  --lia-grey-light: 233, 237, 241;
-}
-
-:root.lia-variant-dark {
-  --color-background: 24, 28, 33;
-  --color-text: 242, 244, 246;
-  --color-border: 84, 94, 105;
-  --lia-grey-dark: 36, 42, 48;
-  --lia-anthracite: 47, 54, 62;
-}
-
-:root:is(.lia-theme-default, .lia-theme-custom) {
-  --color-highlight: 190, 18, 45;
-  --color-highlight-dark: 154, 16, 36;
-  --color-highlight-menu: 190, 18, 45;
-  --color-accent: rgb(190, 18, 45);
-}
-
-:root.lia-variant-dark:is(.lia-theme-default, .lia-theme-custom) {
-  --color-highlight-dark: 255, 155, 168;
-  --color-accent: rgb(255, 155, 168);
-}
-
-.lia-slide__content {
-  font-family: var(--global-font-family);
-}
-
-.lia-slide__content .h1 {
-  font-family: var(--global-font-headline);
-  font-weight: 720;
-  line-height: 1.2;
-  padding-inline-start: 0.65em;
-  border-inline-start: 0.16em solid var(--color-accent);
-}
-
-.lia-slide__content :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-@end
+link:     assets/style/kurs.css
 -->
 
 # Das Erstgespräch – ein Rollenspiel
 
+<!-- style="display: none;" -->
 [![LiaScript](https://raw.githubusercontent.com/LiaScript/LiaScript/master/badges/course.svg)](https://liascript.github.io/course/?https://raw.githubusercontent.com/LiaPlayground/DemoArbeitsagentur/main/README.md)
 
 <div style="font-size: 1.4em; font-weight: 600; margin-top: -0.5rem; margin-bottom: 1.5rem;">Demonstrator: LiaScript in der Mitarbeiterschulung</div>
